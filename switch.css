@@ -1,0 +1,59 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --switch-off: #808080;
+    --switch-on: #4caf50;
+    --background-defauld: #ffffff;
+    --background-darken: #5c5c5c;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--background-defauld);
+    transition: background-color 0.3s ease;
+}
+
+body:has(.toggle-switch input:checked) {
+    background-color: var(--background-darken);
+}
+
+.toggle-switch {
+    width: 150px;
+    height: 90px;
+    border-radius: 25px;
+    background-color: var(--switch-off);
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-switch span {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    top: 15px;
+    left: 15px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.toggle-switch input:checked+span {
+    transform: translateX(60px);
+}
+
+.toggle-switch:has(input:checked) {
+    background-color: var(--switch-on);
+}
